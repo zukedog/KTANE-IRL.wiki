@@ -1,5 +1,5 @@
 # Library Summary
-This library is used to allow each module (except the timer) to communicate as an i2c slave to the master. It handles this communication as well as being a basic state machine and data storage to store the information that the master module needs read or write privileges to.
+This library is used to allow each module (except the timer) to communicate as an i2c slave to the master (the timer module). It handles this communication as well as being a basic state machine and data storage to store the information that the master module needs read or write privileges for.
 # Installing and instantiating the library
 You need to either have the library in your library folder or in the same folder as your Arduino sketch and include it in your sketch.
 ```c++
