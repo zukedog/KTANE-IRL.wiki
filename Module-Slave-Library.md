@@ -30,7 +30,7 @@ The version number of the module is represented as `versionMajor.versionMinor.ve
 ### debug()
 ```c++
 void debug()
-'''
+```
 ### debugln()
 
 ## Get Functions
