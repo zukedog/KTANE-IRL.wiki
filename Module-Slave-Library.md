@@ -18,16 +18,19 @@ KTANE.begin();
 This function is required to use this library properly. This function starts the communication over i2c and can give the module a name and version number.
 
 ```c++
-begin(String moduleName, byte versionMajor, byte versionMinor, byte versionPatch);
-begin(String moduleName, byte versionMajor);
-begin(String moduleName);
-begin();
+void begin(String moduleName, byte versionMajor, byte versionMinor, byte versionPatch);
+void begin(String moduleName, byte versionMajor);
+void begin(String moduleName);
+void begin();
 ```
 `String moduleName` is a String with the name of the module
 The version number of the module is represented as `versionMajor.versionMinor.versionPatch`. This follows the guidelines set by [semver](https://semver.org/).
 
 ## Debug Functions()
 ### debug()
+```c++
+void debug()
+'''
 ### debugln()
 
 ## Get Functions
