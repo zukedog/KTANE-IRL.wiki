@@ -31,14 +31,29 @@ The version number of the module is represented as `versionMajor.versionMinor.ve
 ## Debug Functions()
 ### debug()
 ```c++
-void debug()
+void debug(String message);
 ```
+This sends a debug message to the master module with the message `message`.
 ### debugln()
+```c++
+void debugln(String message);
+```
+This sends a debug message to the master module with the message `message` followed by a newline (`\n`) character.
 
 ## Get Functions
 ### gameMode()
+```c++
+bool gameMode();
+```
+Returns `true` if the bomb is in 'game mode' and `false` if the bomb is in 'config mode'.
 ### configMode()
+```c++
+bool configMode();
+```
+Returns `!gameMode()`.
+Returns `false` if the bomb is in 'game mode' and `true` if the bomb is in 'config mode'.
 ### armed()
+Returns `true` if the module is armed or `false` if the module has been disarmed. Should only be used in 'game mode'. If used in config mode may cause undefined behavior.
 ### configValid()
 ### batteries()
 ### port()
