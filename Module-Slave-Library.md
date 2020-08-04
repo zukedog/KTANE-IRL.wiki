@@ -1,13 +1,13 @@
 # Library Summary
-This library is used to allow each module (except the timer) to communicate as an i2c slave to the master (the timer module). It handles this communication as well as being a basic state machine and data storage to store the information that the master module needs read or write privileges for.
+This library is used to allow each module (except the timer) to communicate as an i2c slave to the master (the timer/control module). It handles this communication as well as being a basic state machine and data storage to store the information that the control module needs read or write privileges for.
 # Installing and instantiating the library
-You need to either have the library in your library folder or in the same folder as your Arduino sketch and include it in your sketch.
+You need to have the library in your library folder and include it in your sketch.
 ```c++
-#include "KTANE_Slave.h"
+#include <KTANE_Module.h>
 ```
 You also need to instantiate the library (Subject to change in future)
 ```c++
-KTANE_Slave KTANE = KTANE_Slave(); // this will instantiate the library as KTANE
+KTANE_Module KTANE = KTANE_Module(); // this will instantiate the library as KTANE
 ```
 
 # Public Functions
@@ -58,6 +58,11 @@ Returns `true` if the module is armed or `false` if the module has been disarmed
 ### batteries()
 ### port()
 ### serialOdd()
+### serialEven()
+### indicator()
+`bool indicator(int);`
+### timeTillDetonation()
+`unsigned long timeTillDetonation();`
 
 ## Set Functions
 ### disarm()
