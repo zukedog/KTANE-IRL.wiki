@@ -53,25 +53,70 @@ bool configMode();
 Returns `!gameMode()`.
 Returns `false` if the bomb is in 'game mode' and `true` if the bomb is in 'config mode'.
 ### armed()
+```c++
+bool armed();
+```
 Returns `true` if the module is armed or `false` if the module has been disarmed. Should only be used in 'game mode'. If used in config mode may cause undefined behavior.
 ### configValid()
+```c++
+bool configValid();
+```
 ### batteries()
+```c++
+int batteries();
+```
 ### port()
+```c++
+bool port();
+```
+```c++
+bool port(int index);
+```
 ### serialOdd()
+```c++
+bool serialOdd();
+```
 ### serialEven()
+```c++
+bool serialEven();
+```
 ### indicator()
-`bool indicator(int);`
+```c++
+bool indicator(int);
+```
+
 ### timeTillDetonation()
-`unsigned long timeTillDetonation();`
+```c++
+unsigned long timeTillDetonation();
+```
 
 ## Set Functions
 ### disarm()
+```c++
+void disarm();
+```
 ### strike()
-### SetValidConfig()
+```c++
+void strike();
+```
+```c++
+void strike(int count);
+```
+### setValidConfig()
+```c++
+void setValidConfig(bool validity);
+```
 ### setFullConfig()
+```c++
+void setFullConfig(String config);
+```
+Where `config` is a `String` preferably a JSON object describing the state of the module.
 
 ## Callback Functions
 ### onArm()
+```c++
+void strike();
+```
 ### onReset()
 ### onExplode()
 ### onWin()
