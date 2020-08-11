@@ -141,9 +141,11 @@ bool indicator(int);
 Returns `true` if the indicator is lit and on the bomb and `false` otherwise.
 
 ### timeTillDetonation()
+Used to determine the amount of time left on the timer.
 ```c++
 unsigned long timeTillDetonation();
 ```
+Returns the number of milliseconds before the bomb explodes as an `unsigned long`.
 
 ## Set Functions
 ### disarm()
