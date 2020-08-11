@@ -33,57 +33,112 @@ The version number of the module is represented as `versionMajor.versionMinor.ve
 ```c++
 void debug(String message);
 ```
-This sends a debug message to the master module with the message `message`.
+This sends a debug message to the control module with the message `message`.
 ### debugln()
 ```c++
 void debugln(String message);
 ```
-This sends a debug message to the master module with the message `message` followed by a newline (`\n`) character.
+This sends a debug message to the control module with the message `message` followed by a newline (`\n`) character.
 
 ## Get Functions
 ### gameMode()
+Used to determine if the module is in 'game mode' or 'config mode'.
 ```c++
 bool gameMode();
 ```
 Returns `true` if the bomb is in 'game mode' and `false` if the bomb is in 'config mode'.
+
+
 ### configMode()
+Also used to determine if the module is in 'game mode' or 'config mode'.
 ```c++
 bool configMode();
 ```
 Returns `!gameMode()`.
 Returns `false` if the bomb is in 'game mode' and `true` if the bomb is in 'config mode'.
+
+
 ### armed()
+Used to determine if the module has been disarmed. This is to ONLY be used in 'game mode'.
 ```c++
 bool armed();
 ```
 Returns `true` if the module is armed or `false` if the module has been disarmed. Should only be used in 'game mode'. If used in config mode may cause undefined behavior.
+
+
+
 ### configValid()
+Used to determine if the library has the config set to valid. Your own code should be processing this and setting the value of this value by using the `setValidConfig()` option.
+
 ```c++
 bool configValid();
 ```
+Returns `true` if the module has a valid config set or `false` if it has an invalid config set.
+
+
 ### batteries()
+Used to determine the number of batteries on the bomb.
 ```c++
 int batteries();
 ```
+Returns the number of batteries the control module has said the bomb has.
+
+
 ### port()
+Used to determine if the bomb has any ports.
+The vanilla game only cares about one type of port. This function therefore only returns if the bomb has a 'Parallel Port'.
+
 ```c++
 bool port();
 ```
+Returns `true` if there is a 'Parallel Port' or `false` if there is not.
+
+#### Unused function
+This function is for future proofing the communication protocol. It currently returns the same as `port()` even when other numbers are input. If you do wish to use this to future-proof your code use `port(1)` for 'Parallel Port'. (It would use the index of the port from the manual).
 ```c++
 bool port(int index);
 ```
+Runs `bool port()`
+
+
+
 ### serialOdd()
+Used to determine if the last digit of the serial number is odd.
 ```c++
 bool serialOdd();
 ```
+Returns `true` if the last digit of the serial number is odd and `false` if the last digit of the serial number is even.
+
+
 ### serialEven()
+Used to determine if the last digit of the serial number is even.
 ```c++
 bool serialEven();
 ```
+Returns `!serialOdd`. Returns `true` if the last digit of the serial number is even and `false` if the last digit of the serial number is odd.
+
 ### indicator()
+Used to determine if a specific indicator is lit on the bomb.
+> From version 0.2.0 there are `#define`s for the indicators to enable easier to read and write code.
+
+|Index|Indicator|Definition|
+|-----|---------|----------|
+|`0`|SND|`KTANE_INDICATOR_SND`|
+|`1`|CLR|`KTANE_INDICATOR_CLR`|
+|`2`|CAR|`KTANE_INDICATOR_CAR`|
+|`3`|IND|`KTANE_INDICATOR_IND`|
+|`4`|FRQ|`KTANE_INDICATOR_FRQ`|
+|`5`|SIG|`KTANE_INDICATOR_SIG`|
+|`6`|NSA|`KTANE_INDICATOR_NSA`|
+|`7`|MSA|`KTANE_INDICATOR_MSA`|
+|`8`|TRN|`KTANE_INDICATOR_TRN`|
+|`9`|BOB|`KTANE_INDICATOR_BOB`|
+|`10`|FRK|`KTANE_INDICATOR_FRK`|
+
 ```c++
 bool indicator(int);
 ```
+Returns `true` if the indicator is lit and on the bomb and `false` otherwise.
 
 ### timeTillDetonation()
 ```c++
