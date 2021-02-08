@@ -1,5 +1,5 @@
 # Library Summary
-This library is used to allow each module (except the timer) to communicate as an i2c slave to the master (the timer/control module). It handles this communication as well as being a basic state machine and data storage to store the information that the control module needs read or write privileges for.
+This library is used to allow each module (except the timer) to communicate over i2c to the timer/control module. It handles this communication as well as being a basic state machine and data storage to store the information that the control module needs read or write privileges for.
 # Installing and instantiating the library
 You need to have the library in your library folder and include it in your sketch.
 ```c++
