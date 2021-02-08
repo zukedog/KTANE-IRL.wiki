@@ -10,8 +10,17 @@ The KTANE_I2C_Communication_Protocol is based on i2c. In i2c the master module i
 |`00000100`|HasStrike|If this bit is `True` there is one or more strikes that haven't been received on the bomb|
 |`00000010`|WantGameState|If this bit is `True` the module wants to know about timings or other edge-work information
 |`00000001`|?????|Not used
-
+# Communicating with the modules
+Every communication with the modules begins with a single byte that is used to determine what the communication is about. The communications are are split into 3 categories:
+* Requests for module info (The module responds with information about itself)
+* Commands (The module does an action on receiveing these signals. No additional data is requested from the module)
+* More data on way (The master module is about to send more data that should not be interpreted differently)
 ## Requests for module info
+Requests for module info will be followed by a i2c request data so the module can respond with the correct amount of data. There are 2 types of module data:
+* Fixed Length
+* Dynamic Length
+
+For fixed length data the master module is able to request the correct amount of data immediately. For dynamic length data the master module first requests a single byte to determine the length of the data and then requests the number of bytes in the message received to get the actual data.
 |Description|Sent Value|Module Data Size|Module|
 |---|---|---|---|
 |Want Status|`0`|Single Byte|Status Packet (See Above)|
